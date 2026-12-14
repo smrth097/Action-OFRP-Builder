@@ -16,11 +16,9 @@ on:
         description: "Select Device Tree repository"
         required: true
         type: choice
-        default: https://gitlab.com/fleur-de-tr-fle/device_nothing_asteroids-recovery
+        default: https://gitlab.com/smrth097/device-nothing-frogger-recovery
         options:
-          - https://github.com/HanahakiClover/device_nothing_asteroids-recovery
-          - https://gitlab.com/OrangeFox/device/nothing/asteroids
-          - https://gitlab.com/fleur-de-tr-fle/device_nothing_asteroids-recovery
+          - https://gitlab.com/smrth097/device-nothing-frogger-recovery
 
       device_tree_branch:
         description: "Select Device Tree branch"
@@ -28,8 +26,8 @@ on:
         default: "fox_16.0"
         type: choice
         options:
-          - "fox_14.1"
           - "auto-dfe"
+          - "fox_14.1"
           - "fox_16.0"
 
       build_type:
@@ -70,8 +68,8 @@ jobs:
       MANIFEST_BRANCH: ${{ inputs.manifest_version }}
       DEVICE_TREE_URL: ${{ inputs.device_tree_url }}
       DEVICE_TREE_BRANCH: ${{ inputs.device_tree_branch }}
-      DEVICE_PATH: device/nothing/Asteroids
-      DEVICE_NAME: Asteroids
+      DEVICE_PATH: device/nothing/Frogger
+      DEVICE_NAME: Frogger
       BUILD_TARGET: recovery
       TELEGRAM_CHAT_ID: ${{ inputs.notification_mode == 'quiet' && '-1002917930475' || '-1001480977582' }}
       TZ: Europe/London
@@ -121,7 +119,7 @@ jobs:
       uses: actions/cache/restore@v4
       with:
         path: ${{ env.CCACHE_DIR }}
-        key: ${{ env.MANIFEST_BRANCH }}-asteroids-ccache
+        key: ${{ env.MANIFEST_BRANCH }}-frogger-ccache
       continue-on-error: true
 
     - name: Install OpenJDK
@@ -284,7 +282,7 @@ jobs:
       uses: actions/cache/save@v4
       with:
         path: ${{ env.CCACHE_DIR }}
-        key: ${{ env.MANIFEST_BRANCH }}-asteroids-ccache
+        key: ${{ env.MANIFEST_BRANCH }}-frogger-ccache
       continue-on-error: true
 
     - name: Upload to Release

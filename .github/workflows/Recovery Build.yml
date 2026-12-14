@@ -137,7 +137,7 @@ jobs:
         ./orangefox_sync.sh --branch ${{ env.MANIFEST_BRANCH }} --path ${{ steps.pwd.outputs.workspace-folder }}/fox_${{ env.MANIFEST_BRANCH }}
         if [ "${{ env.MANIFEST_BRANCH }}" = "16.0" ]; then
           cd ${{ steps.pwd.outputs.workspace-folder }}/fox_${{ env.MANIFEST_BRANCH }}/bootable/recovery
-          git fetch --depth=1 origin fox_16.0_wifidev
+          git fetch --depth=1 https://gitlab.com/OrangeFox/bootable/Recovery.git fox_16.0_wifidev
           git checkout -B fox_16.0_wifidev FETCH_HEAD
         fi
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}

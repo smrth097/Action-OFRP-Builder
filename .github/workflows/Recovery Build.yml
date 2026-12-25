@@ -32,6 +32,7 @@ on:
           - "fox_14.1"
           - "fox_16.0"
           - "fox_16.0_hsf"
+          - "fox_16.0_wifi"
 
       build_type:
         description: "Select OrangeFox Build Type"

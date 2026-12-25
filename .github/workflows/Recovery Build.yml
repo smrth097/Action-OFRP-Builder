@@ -11,6 +11,7 @@ on:
         options:
           - "14.1"
           - "16.0"
+          - "16.0_wifidev"
 
       device_tree_url:
         description: "Select Device Tree repository"
@@ -65,7 +66,7 @@ jobs:
 
     env:
       SYNC_URL: https://gitlab.com/OrangeFox/sync.git
-      MANIFEST_BRANCH: ${{ inputs.manifest_version }}
+      MANIFEST_BRANCH: ${{ inputs.manifest_version == '16.0_wifidev' && '16.0' || inputs.manifest_version }}
       DEVICE_TREE_URL: ${{ inputs.device_tree_url }}
       DEVICE_TREE_BRANCH: ${{ inputs.device_tree_branch }}
       DEVICE_PATH: device/nothing/Frogger
@@ -135,7 +136,7 @@ jobs:
         git clone --depth=1 ${{ env.SYNC_URL }}
         cd sync
         ./orangefox_sync.sh --branch ${{ env.MANIFEST_BRANCH }} --path ${{ steps.pwd.outputs.workspace-folder }}/fox_${{ env.MANIFEST_BRANCH }}
-        if [ "${{ env.MANIFEST_BRANCH }}" = "16.0" ]; then
+        if [ "${{ inputs.manifest_version }}" = "16.0_wifidev" ]; then
           cd ${{ steps.pwd.outputs.workspace-folder }}/fox_${{ env.MANIFEST_BRANCH }}/bootable/recovery
           git fetch --depth=1 https://gitlab.com/OrangeFox/bootable/Recovery.git fox_16.0_wifidev
           git checkout -B fox_16.0_wifidev FETCH_HEAD
